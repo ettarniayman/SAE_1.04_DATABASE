@@ -4,119 +4,485 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administrer – Portfolio Ayman Ettarni</title>
-
-  <!-- Bootstrap -->
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/css/main.css" rel="stylesheet">
-</head>
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --border: rgba(0,212,255,0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
 
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,14,26,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .back-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--accent); text-decoration: none;
+      font-family: 'Space Mono', monospace; font-size: 0.78rem;
+      letter-spacing: 0.05em; transition: opacity 0.2s;
+    }
+    .back-link:hover { opacity: 0.65; color: var(--accent); }
+    .header-badge { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .hero {
+      position: relative; padding: 5rem 2rem 3.5rem; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -120px; right: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .competence-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.25);
+      color: var(--accent); padding: 0.3rem 0.9rem; border-radius: 2px;
+      font-family: 'Space Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .hero-title span { color: var(--accent); }
+    .hero-desc { max-width: 600px; color: var(--muted); font-size: 0.97rem; line-height: 1.75; margin-bottom: 2.5rem; }
+    .stats-row { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num { font-family: 'Space Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; margin-top: 0.25rem; }
+
+    .section-label {
+      padding: 2.5rem 2rem 1.2rem;
+      font-family: 'Space Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .ac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.25rem; padding: 0 2rem 5rem;
+    }
+    .ac-card {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 3px; padding: 1.6rem 1.8rem;
+      text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; gap: 0.9rem;
+      transition: all 0.28s cubic-bezier(0.4,0,0.2,1); overflow: hidden;
+    }
+    .ac-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+    }
+    .ac-card:hover {
+      border-color: rgba(0,212,255,0.35); background: var(--surface2);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.08);
+      color: var(--text); text-decoration: none;
+    }
+    .ac-card:hover::before { transform: scaleX(1); }
+
+    .ac-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .ac-code {
+      font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--accent);
+      background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.18);
+      padding: 0.2rem 0.6rem; border-radius: 2px; letter-spacing: 0.1em; white-space: nowrap;
+    }
+    .ac-arrow { color: var(--muted); font-size: 1rem; transition: transform 0.25s, color 0.25s; }
+    .ac-card:hover .ac-arrow { transform: translate(4px,-4px); color: var(--accent); }
+    .ac-title { font-size: 0.92rem; font-weight: 400; line-height: 1.55; color: var(--text); }
+    .ac-footer {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-top: auto; padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .ac-docs { display: flex; align-items: center; gap: 0.35rem; font-size: 0.7rem; color: var(--muted); }
+    .ac-status { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; font-family: 'Space Mono', monospace; font-size: 0.68rem; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+    .dot-label { color: #22c55e; }
+
+    @media(max-width:600px){
+      .hero{padding:3rem 1rem 2rem;}
+      .ac-grid{padding:0 1rem 3rem;grid-template-columns:1fr;}
+      .section-label{padding:2rem 1rem 1rem;}
+      header{padding:0.8rem 1rem;}
+      .stats-row{gap:1.5rem;}
+    }
+  </style>
+</head>
 <body>
 
-<header class="py-3 border-bottom">
-  <div class="container d-flex justify-content-between align-items-center">
-    <a href="../index.html#portfolio" class="fw-bold text-decoration-none">
-      <i class="bi bi-arrow-left"></i> Retour au portfolio
-    </a>
-    <span class="fw-semibold">Compétence : ADMINISTRER</span>
-  </div>
+<header>
+  <a href="../index.html#portfolio" class="back-link">
+    <i class="bi bi-arrow-left"></i> Retour au portfolio
+  </a>
+  <span class="header-badge">BUT R&T · IUT Béthune</span>
 </header>
 
-<main class="container my-5">
-
-  <h1 class="mb-3">Administrer les réseaux et l’Internet </h1>
-
-  <p class="lead">
-    La compétence <strong>Administrer</strong> vise à assurer l’installation,
-    la configuration, l’exploitation et le maintien en condition opérationnelle
-    des infrastructures réseaux et des systèmes informatiques.
-    Elle s’inscrit dans une logique de continuité de service et de réponse aux besoins
-    des utilisateurs.
-  </p>
-
-  <hr class="my-4">
-  <h2 class="mb-3">Activités couvertes par la compétence</h2>
-  <ul>
-    <li>Installer et paramétrer des équipements réseaux et systèmes</li>
-    <li>Administrer des services réseaux et systèmes</li>
-    <li>Identifier les dysfonctionnements du réseau local</li>
-    <li>Configurer les fonctions de base du réseau local</li>
-    <li>Appliquer des procédures d’exploitation et de maintenance</li>
-  </ul>
-
-  <hr class="my-4">
-  <h2 class="mb-4">Exemple de travaux réalisés</h2>
-
-  <div class="row g-4">
-
-    <!-- R101 -->
-    <div class="col-md-6">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body">
-          <h3 class="h5">
-            <i class="bi bi-hdd-network me-2"></i> R101 — TP7 : Compte-rendu
-          </h3>
-          <a class="btn btn-primary btn-sm"
-             href="../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" rel="noopener">
-            📄 Ouvrir le PDF
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- R102 -->
-    <div class="col-md-6">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body">
-          <h3 class="h5">
-            <i class="bi bi-diagram-3 me-2"></i> R102 — TP5 : Compte-rendu
-          </h3>
-          <a class="btn btn-primary btn-sm"
-             href="../docs/TP5_R102.pdf" target="_blank" rel="noopener">
-            📄 Ouvrir le PDF
-          </a>
-        </div>
-      </div>
+<main>
+  <div class="hero">
+    <div class="competence-tag"><i class="bi bi-hdd-network"></i> &nbsp;UE RT 1.1 — Compétence 1</div>
+    <h1 class="hero-title"><span>Administrer</span><br>les réseaux et l'Internet</h1>
+    <p class="hero-desc">
+      Assurer l'installation, la configuration, l'exploitation et le maintien en condition opérationnelle
+      des infrastructures réseaux et des systèmes informatiques.
+    </p>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Apprentissages critiques</span></div>
+      <div class="stat"><span class="stat-num">S1–S2</span><span class="stat-label">Semestres couverts</span></div>
+      <div class="stat"><span class="stat-num">UE 1.1</span><span class="stat-label">Unité d'enseignement</span></div>
     </div>
   </div>
-  <hr class="my-4">
-  <h2>Compétences développées</h2>
-  <ul>
-    <li>Configurer et vérifier un réseau (adressage, tests, diagnostic)</li>
-    <li>Appliquer une méthode d’administration et documenter les actions</li>
-    <li>Analyser des résultats et justifier des choix techniques</li>
-  </ul>
+    </a>
+    <!-- SECTION AC -->
+<div class="section-label">Apprentissages Critiques — cliquez pour explorer</div>
 
-  <!-- Logos des outils -->
-  <hr class="my-4">
-  <h2>Outils utilisés</h2>
-  <div class="d-flex flex-wrap gap-4 mt-3">
-    <img src="../assets/img/logo/wireshark.jpeg" alt="Wireshark" width="60">
-    <img src="../assets/img/logo/packet tracer.jpeg" alt="Cisco Packet Tracer" width="60">
-    <img src="../assets/img/logo/Vscode.jpeg" alt="VS Code" width="60">
+<div class="ac-grid">
+
+  <a href="administrer/ac0111.html" class="ac-card">
+      <div class="ac-top"><span class="ac-code">AC0111</span><i class="bi bi-arrow-up-right ac-arrow"></i></div>
+      <p class="ac-title">Maîtriser les lois fondamentales de l'électricité afin d'intervenir sur des équipements de réseaux et télécommunications</p>
+      <div class="ac-footer">
+        <span class="ac-docs"><i class="bi bi-file-earmark-pdf"></i> Travaux pratiques</span>
+        <div class="ac-status"><span class="dot"></span><span class="dot-label">Acquis</span></div>
+      </div>
+    </a>
+</div>
+
+
+<!-- SECTION EXEMPLES -->
+<div class="section-label">Exemples de travaux réalisés</div>
+
+<div class="ac-grid">
+
+  <a href="../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R101</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP7 : Compte-rendu — Configuration et analyse réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="../docs/TP5_R102.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R102</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP5 : Compte-rendu — Étude et conception réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+</div>
+
+    <a href="administrer/ac0112.html" class="ac-card">
+      <div class="ac-top"><span class="ac-code">AC0112</span><i class="bi bi-arrow-up-right ac-arrow"></i></div>
+      <p class="ac-title">Comprendre l'architecture des systèmes numériques et les principes du codage de l'information</p>
+      <div class="ac-footer">
+        <span class="ac-docs"><i class="bi bi-file-earmark-pdf"></i> Travaux pratiques</span>
+        <div class="ac-status"><span class="dot"></span><span class="dot-label">Acquis</span></div>
+      </div>
+    </a>
+    <!-- SECTION EXEMPLES -->
+<div class="section-label">Exemples de travaux réalisés</div>
+
+<div class="ac-grid">
+
+  <a href="../docs/6ème_séance(2h)_bilandelaSAE_AYMAN_ETTARNINASSIM_EL_BOUZIANI.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">SAE_13</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP_bilan : Compte-rendu 
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="../docs/TP5_R102.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R102</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP5 : Compte-rendu — Étude et conception réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+    <a href="administrer/ac0113.html" class="ac-card">
+      <div class="ac-top"><span class="ac-code">AC0113</span><i class="bi bi-arrow-up-right ac-arrow"></i></div>
+      <p class="ac-title">Configurer les fonctions de base du réseau local</p>
+      <div class="ac-footer">
+        <span class="ac-docs"><i class="bi bi-file-earmark-pdf"></i> TP7 (R101) · TP5 (R102)</span>
+        <div class="ac-status"><span class="dot"></span><span class="dot-label">Acquis</span></div>
+      </div>
+    </a>
+    <!-- SECTION EXEMPLES -->
+<div class="section-label">Exemples de travaux réalisés</div>
+
+<div class="ac-grid">
+
+  <a href="../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R101</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP7 : Compte-rendu — Configuration et analyse réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="../docs/TP5_R102.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R102</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP5 : Compte-rendu — Étude et conception réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+    <a href="administrer/ac0114.html" class="ac-card">
+      <div class="ac-top"><span class="ac-code">AC0114</span><i class="bi bi-arrow-up-right ac-arrow"></i></div>
+      <p class="ac-title">Maîtriser les rôles et les principes fondamentaux des systèmes d'exploitation afin d'interagir avec ceux-ci pour la configuration et administration des réseaux et services fournis</p>
+      <div class="ac-footer">
+        <span class="ac-docs"><i class="bi bi-file-earmark-pdf"></i> Travaux pratiques</span>
+        <div class="ac-status"><span class="dot"></span><span class="dot-label">Acquis</span></div>
+      </div>
+    </a>
+    <!-- SECTION EXEMPLES -->
+<div class="section-label">Exemples de travaux réalisés</div>
+
+<div class="ac-grid">
+
+  <a href="../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R101</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP7 : Compte-rendu — Configuration et analyse réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="../docs/TP5_R102.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R102</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP5 : Compte-rendu — Étude et conception réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+    <a href="administrer/ac0115.html" class="ac-card">
+      <div class="ac-top"><span class="ac-code">AC0115</span><i class="bi bi-arrow-up-right ac-arrow"></i></div>
+      <p class="ac-title">Identifier les dysfonctionnements du réseau local</p>
+      <div class="ac-footer">
+        <span class="ac-docs"><i class="bi bi-file-earmark-pdf"></i> Travaux pratiques</span>
+        <div class="ac-status"><span class="dot"></span><span class="dot-label">Acquis</span></div>
+      </div>
+    </a>
+    <!-- SECTION EXEMPLES -->
+<div class="section-label">Exemples de travaux réalisés</div>
+
+<div class="ac-grid">
+
+  <a href="../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R101</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP7 : Compte-rendu — Configuration et analyse réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="../docs/TP5_R102.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R102</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP5 : Compte-rendu — Étude et conception réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+    <a href="administrer/ac0116.html" class="ac-card">
+      <div class="ac-top"><span class="ac-code">AC0116</span><i class="bi bi-arrow-up-right ac-arrow"></i></div>
+      <p class="ac-title">Installer un poste client</p>
+      <div class="ac-footer">
+        <span class="ac-docs"><i class="bi bi-file-earmark-pdf"></i> Travaux pratiques</span>
+        <div class="ac-status"><span class="dot"></span><span class="dot-label">Acquis</span></div>
+      </div>
+    </a>
+    <!-- SECTION EXEMPLES -->
+<div class="section-label">Exemples de travaux réalisés</div>
+
+<div class="ac-grid">
+
+  <a href="../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R101</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP7 : Compte-rendu — Configuration et analyse réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="../docs/TP5_R102.pdf" target="_blank" class="ac-card">
+    <div class="ac-top">
+      <span class="ac-code">R102</span>
+      <i class="bi bi-arrow-up-right ac-arrow"></i>
+    </div>
+    <p class="ac-title">
+      TP5 : Compte-rendu — Étude et conception réseau
+    </p>
+    <div class="ac-footer">
+      <span class="ac-docs">
+        <i class="bi bi-file-earmark-pdf"></i> Ouvrir le PDF
+      </span>
+      <div class="ac-status">
+        <span class="dot"></span>
+        <span class="dot-label">Terminé</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
   </div>
-
-  <!-- Lien Moodle -->
-  <hr class="my-4">
-  <h2>Ressources utiles</h2>
-  <a class="btn btn-outline-primary mt-3"
-     href="https://moodle.univ-artois.fr/"
-     target="_blank" rel="noopener">
-    📚 Accéder aux ressources Moodle
-  </a>
-
-  <a href="../index.html#portfolio" class="btn btn-secondary mt-4 d-block">
-    ⬅ Retour au portfolio
-  </a>
-
 </main>
 
-<footer class="py-4 border-top">
-  <div class="container text-center">
-    <a href="../legal.html">Mentions légales</a> • 
-    <a href="../credits.html">Crédits</a>
-  </div>
-</footer>
-
+<script src="../assets/vendor/aos/aos.js"></script>
+<script>if(typeof AOS !== 'undefined') AOS.init({duration:500, once:true});</script>
 </body>
 </html>

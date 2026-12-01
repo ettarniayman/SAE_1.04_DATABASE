@@ -4,137 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Programmer – Portfolio Ayman Ettarni</title>
-
-  <!-- Bootstrap + ton CSS -->
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="../assets/css/main.css" rel="stylesheet">
+  <style>
+    :root { --accent: #6f42c1; --accent-soft: rgba(85, 5, 196, 0.08); --card-radius: 14px; }
+    body { background: #f8f9fa; }
+    .page-header { background:#fff; border-bottom:1px solid #e9ecef; padding:14px 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .back-link { font-weight:600; color:#495057; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:color .2s; }
+    .back-link:hover { color:var(--accent); }
+    .breadcrumb-label { font-size:.82rem; color:#adb5bd; font-weight:500; }
+    .competence-hero { background:linear-gradient(135deg,#150d23 0%,#2d1a4a 60%,#6f42c122 100%); color:#fff; padding:60px 0 50px; position:relative; overflow:hidden; }
+    .competence-hero::before { content:''; position:absolute; width:500px; height:500px; background:radial-gradient(circle,rgba(111,66,193,.18) 0%,transparent 70%); top:-150px; right:-100px; border-radius:50%; }
+    .ue-badge { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:4px 14px; border-radius:50px; font-size:.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px; color:#c8a8f8; }
+    .competence-hero h1 { font-size:clamp(1.7rem,4vw,2.6rem); font-weight:700; margin-bottom:10px; }
+    .competence-hero p.lead { color:rgba(255,255,255,.75); max-width:650px; font-size:1rem; }
+    .competence-icon { font-size:4rem; opacity:.15; position:absolute; right:40px; bottom:20px; }
+    .composantes-section { background:#fff; border-radius:var(--card-radius); padding:28px 32px; margin:36px 0 0; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+    .composantes-section h5 { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#adb5bd; font-weight:700; margin-bottom:14px; }
+    .composante-tag { display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); color:var(--accent); border-radius:6px; padding:5px 12px; font-size:.82rem; font-weight:500; margin:4px 4px 4px 0; }
+    .ac-section-title { margin:48px 0 20px; }
+    .ac-section-title h2 { font-size:1.4rem; font-weight:700; color:#212529; }
+    .ac-section-title p { color:#000001; font-size:.92rem; }
+    .ac-card { background:#fff; border-radius:var(--card-radius); padding:28px; border:1.5px solid #e9ecef; transition:all .25s ease; cursor:pointer; text-decoration:none; color:inherit; display:block; height:100%; position:relative; overflow:hidden; }
+    .ac-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent); transform:scaleY(0); transform-origin:bottom; transition:transform .25s ease; border-radius:4px 0 0 4px; }
+    .ac-card:hover { border-color:var(--accent); box-shadow:0 8px 28px rgba(111,66,193,.12); transform:translateY(-3px); color:inherit; }
+    .ac-card:hover::before { transform:scaleY(1); }
+    .ac-code { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); background:var(--accent-soft); padding:3px 10px; border-radius:4px; display:inline-block; margin-bottom:14px; }
+    .ac-card h3 { font-size:1rem; font-weight:600; color:#212529; line-height:1.45; margin-bottom:12px; }
+    .ac-card p { font-size:.86rem; color:#6c757d; line-height:1.6; margin-bottom:0; }
+    .ac-card .ac-arrow { position:absolute; bottom:20px; right:20px; width:32px; height:32px; background:var(--accent-soft); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:.85rem; transition:all .2s; }
+    .ac-card:hover .ac-arrow { background:var(--accent); color:#fff; transform:translateX(3px); }
+    .tools-section { background:#fff; border-radius:var(--card-radius); padding:28px 32px; margin-top:40px; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+    footer { background:#fff; }
+  </style>
 </head>
-
 <body>
-
-<header class="py-3 border-bottom">
+<header class="page-header">
   <div class="container d-flex justify-content-between align-items-center">
-    <a href="../index.html#portfolio" class="text-decoration-none fw-bold">
-      <i class="bi bi-arrow-left"></i> Retour au portfolio
-    </a>
-    <span class="fw-semibold">Compétence : Programmer</span>
+    <a href="../index.html#portfolio" class="back-link"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
+    <span class="breadcrumb-label">Portfolio › <strong style="color:#495057">Programmer</strong></span>
   </div>
 </header>
 
-<main class="container my-5">
+<section class="competence-hero">
+  <div class="container position-relative">
+    <span class="ue-badge">UE RT 1.3 — Semestre 1 &amp; 2</span>
+    <h1>Créer des outils et applications informatiques pour les R&amp;T</h1>
+    <p class="lead">Développer des scripts, programmes et applications adaptés aux besoins des réseaux et télécommunications, en automatisant des tâches et en valorisant les données.</p>
+    <i class="bi bi-code-slash competence-icon"></i>
+  </div>
+</section>
 
-  <h1 class="mb-3">Créer des outils et applications informatiques pour les RT</h1>
+<main class="container pb-5">
+  <div class="composantes-section" data-aos="fade-up">
+    <h5><i class="bi bi-list-check me-1"></i> Composantes essentielles</h5>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Être à l'écoute des besoins du client</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Documenter le travail réalisé</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Utiliser les outils numériques à bon escient</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Choisir les outils de développement adaptés</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Intégrer les problématiques de sécurité</span>
+  </div>
 
-  <p class="lead">
-       La compétence <strong>Programmer</strong> consiste à développer et
-    tester des programmes informatiques répondant à un besoin .
-    Elle s’appuie sur la structuration du code et
-    l’utilisation de langages de programmation adaptés au contexte
-  </p>
-
-  <hr class="my-4">
-      <h2 class="mb-3">Activités couvertes par la compétence</h2>
-  <ul>
-    <li>Utiliser un système informatique et ses outils</li>
-    <li>Utiliser des fonctions, modules et bibliothèques</li>
-    <li>Manipuler des données et des fichiers</li>
-    <li>Connaître l’architecture et les technologies d’un site Web </li>
-  </ul>
-
-  <hr class="my-4">
-  <h2 class="mb-3">Exemple de travaux réalisés (R107)</h2>
+  <div class="ac-section-title" data-aos="fade-up">
+    <h2>Apprentissages Critiques</h2>
+    <p>Cliquez sur un AC pour voir les travaux et explications associés.</p>
+  </div>
 
   <div class="row g-4">
-    <div class="row g-4">
-    <!-- TP3 -->
-    <div class="col-md-6">
-      <div class="card h-100">
-        <div class="card-body">
-          <h3 class="h5">SAÉ14 - Se présenter sur Internet</h3>
-          <p>
-            Concevoir un site personnel structuré, esthétique et adapté à tous les formats d’écran, en respectant les recommandations du W3C.
-          </p>
-          <p class="mb-2"><strong>Outils :</strong> Visual Studio Code</p>
-          <a class="btn btn-primary btn-sm"
-             href="https://github.com/ettarniayman/ettarniayman.github.io.git"><i class="bi bi-github"></i>
-          </a>
-        </div>
-      </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+      <a href="programmer/ac0311.html" class="ac-card">
+        <span class="ac-code">AC0311</span>
+        <h3>Utiliser un système informatique et ses outils</h3>
+        <p>Maîtriser l'environnement de travail : OS, éditeur de code, terminal, gestionnaire de fichiers.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
     </div>
-
-    <!-- TP3 -->
-    <div class="col-md-6">
-      <div class="card h-100">
-        <div class="card-body">
-          <h3 class="h5">R107 — TP3 : Repition For</h3>
-          <p>
-            Être capable d'identifier une situation où un for est à utiliser dans un programme.
-Être capable de créer un programme comportant un for.
-          </p>
-          <p class="mb-2"><strong>Outils :</strong> Visual Studio Code</p>
-          <a class="btn btn-primary btn-sm"
-             href="../docs/TP3_R107/TP3/triangle_rectangle.py" target="_blank" rel="noopener">
-            Télécharger le fichiers
-          </a>
-        </div>
-      </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+      <a href="programmer/ac0312.html" class="ac-card">
+        <span class="ac-code">AC0312</span>
+        <h3>Lire, exécuter, corriger et modifier un programme</h3>
+        <p>Analyser du code existant, identifier les erreurs et apporter les corrections nécessaires.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
     </div>
-
-    <!-- SAE13 -->
-    <div class="col-12">
-      <div class="card h-100">
-        <div class="card-body">
-          <h3 class="h5">R107 — TP3 : Fonctions</h3>
-          <p>
-           Être capable d'identifier une situation où une fonction est à utiliser, et être capable de créer et utiliser des fonctions.
-          </p>
-          <p class="mb-2"><strong>Outils :</strong>Visual studio code</p>
-          <a class="btn btn-primary btn-sm"
-             href="../docs/TP6_R107/utilisation_creation_liste2.py" target="_blank" rel="noopener">
-            Télécharger le fichiers
-          </a>
-        </div>
-      </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+      <a href="programmer/ac0313.html" class="ac-card">
+        <span class="ac-code">AC0313</span>
+        <h3>Traduire un algorithme dans un langage donné</h3>
+        <p>Implémenter un algorithme en Python, C ou autre langage adapté à l'environnement cible.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
     </div>
-
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+      <a href="programmer/ac0314.html" class="ac-card">
+        <span class="ac-code">AC0314</span>
+        <h3>Connaître l'architecture d'un site Web</h3>
+        <p>Comprendre et utiliser les technologies web (HTML, CSS, JavaScript) pour créer des interfaces.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+      <a href="programmer/ac0315.html" class="ac-card">
+        <span class="ac-code">AC0315</span>
+        <h3>Choisir les mécanismes de gestion de données adaptés</h3>
+        <p>Sélectionner et utiliser les structures de données appropriées pour le développement d'outils R&T.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+      <a href="programmer/ac0316.html" class="ac-card">
+        <span class="ac-code">AC0316</span>
+        <h3>S'intégrer dans un environnement collaboratif</h3>
+        <p>Utiliser des outils de versionnement (Git) et travailler en équipe sur des projets de développement.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
   </div>
 
-  <hr class="my-4">
-
-<h2>Compétences développées</h2>
-<ul>
-  <li>Développer des programmes structurés en utilisant un langage de programmation</li>
-  <li>Utiliser des variables, conditions, boucles et fonctions</li>
-</ul>
- <!-- Logos des outils -->
-  <hr class="my-4">
-  <h2>Outils utilisés</h2>
-  <div class="d-flex flex-wrap gap-4 mt-3">
-    <img src="../assets/img/logo/wireshark.jpeg" alt="Wireshark" width="60">
-    <img src="../assets/img/logo/packet tracer.jpeg" alt="Cisco Packet Tracer" width="60">
-    <img src="../assets/img/logo/Vscode.jpeg" alt="VS Code" width="60">
+  <div class="tools-section" data-aos="fade-up">
+    <h5 class="fw-bold mb-3"><i class="bi bi-tools me-2" style="color:var(--accent)"></i>Outils utilisés</h5>
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <div class="text-center"><img src="../assets/img/logo/Vscode.jpeg" alt="VS Code" class="tool-logo d-block mb-1" style="width:52px;height:52px;object-fit:contain;border-radius:10px;border:1px solid #e9ecef;padding:6px;background:#f8f9fa;"><span style="font-size:.72rem;color:#6c757d">VS Code</span></div>
+    </div>
   </div>
 
-<hr class="my-4">
-<h2>Ressources utiles</h2>
-
-<a class="btn btn-outline-primary mt-3"
-   href="https://moodle.univ-artois.fr/"
-   target="_blank" rel="noopener">
-  📚 Accéder aux ressources Moodle
-</a>
-
-<a href="../index.html#portfolio" class="btn btn-secondary mt-3 d-block">
-  ⬅ Retour au portfolio
-</a>
-
-
-<footer class="py-4 border-top">
-  <div class="container text-center">
-    <a href="../legal.html">Mentions légales</a> • <a href="../credits.html">Crédits</a>
+  <div class="mt-4 d-flex gap-3 flex-wrap" data-aos="fade-up">
+    <a class="btn btn-outline-primary" style="--bs-btn-border-color:#6f42c1;--bs-btn-color:#6f42c1;--bs-btn-hover-bg:#6f42c1;--bs-btn-hover-border-color:#6f42c1" href="https://moodle.univ-artois.fr/" target="_blank" rel="noopener"><i class="bi bi-book me-2"></i>Ressources Moodle</a>
+    <a class="btn btn-outline-secondary" href="../index.html#portfolio"><i class="bi bi-arrow-left me-2"></i>Retour au portfolio</a>
   </div>
-</footer>
+</main>
 
+<footer class="py-4 border-top"><div class="container text-center text-muted" style="font-size:.85rem"><a href="../legal.html" class="text-muted me-3">Mentions légales</a><a href="../credits.html" class="text-muted">Crédits</a></div></footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/vendor/aos/aos.js"></script>
+<script>AOS.init({duration:600,once:true});</script>
 </body>
 </html>

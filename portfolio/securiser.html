@@ -4,62 +4,113 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sécuriser – Portfolio Ayman Ettarni</title>
-
-  <!-- Bootstrap + ton CSS -->
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="../assets/css/main.css" rel="stylesheet">
+  <style>
+    :root { --accent: #dc3545; --accent-soft: rgba(220,53,69,0.08); --card-radius: 14px; }
+    body { background: #f8f9fa; }
+    .page-header { background:#fff; border-bottom:1px solid #e9ecef; padding:14px 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .back-link { font-weight:600; color:#495057; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:color .2s; }
+    .back-link:hover { color:var(--accent); }
+    .breadcrumb-label { font-size:.82rem; color:#adb5bd; font-weight:500; }
+    .competence-hero { background:linear-gradient(135deg,#230d0d 0%,#4a1a1a 60%,#dc354522 100%); color:#fff; padding:60px 0 50px; position:relative; overflow:hidden; }
+    .competence-hero::before { content:''; position:absolute; width:500px; height:500px; background:radial-gradient(circle,rgba(220,53,69,.18) 0%,transparent 70%); top:-150px; right:-100px; border-radius:50%; }
+    .ue-badge { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:4px 14px; border-radius:50px; font-size:.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px; color:#f8a8b0; }
+    .competence-hero h1 { font-size:clamp(1.7rem,4vw,2.6rem); font-weight:700; margin-bottom:10px; }
+    .competence-hero p.lead { color:rgba(255,255,255,.75); max-width:650px; font-size:1rem; }
+    .competence-icon { font-size:4rem; opacity:.15; position:absolute; right:40px; bottom:20px; }
+    .composantes-section { background:#fff; border-radius:var(--card-radius); padding:28px 32px; margin:36px 0 0; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+    .composantes-section h5 { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#adb5bd; font-weight:700; margin-bottom:14px; }
+    .composante-tag { display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); color:var(--accent); border-radius:6px; padding:5px 12px; font-size:.82rem; font-weight:500; margin:4px 4px 4px 0; }
+    .ac-section-title { margin:48px 0 20px; }
+    .ac-section-title h2 { font-size:1.4rem; font-weight:700; color:#212529; }
+    .ac-section-title p { color:#6c757d; font-size:.92rem; }
+    .ac-card { background:#fff; border-radius:var(--card-radius); padding:28px; border:1.5px solid #e9ecef; transition:all .25s ease; cursor:pointer; text-decoration:none; color:inherit; display:block; height:100%; position:relative; overflow:hidden; }
+    .ac-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent); transform:scaleY(0); transform-origin:bottom; transition:transform .25s ease; border-radius:4px 0 0 4px; }
+    .ac-card:hover { border-color:var(--accent); box-shadow:0 8px 28px rgba(220,53,69,.12); transform:translateY(-3px); color:inherit; }
+    .ac-card:hover::before { transform:scaleY(1); }
+    .ac-code { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); background:var(--accent-soft); padding:3px 10px; border-radius:4px; display:inline-block; margin-bottom:14px; }
+    .ac-card h3 { font-size:1rem; font-weight:600; color:#212529; line-height:1.45; margin-bottom:12px; }
+    .ac-card p { font-size:.86rem; color:#6c757d; line-height:1.6; margin-bottom:0; }
+    .ac-card .ac-arrow { position:absolute; bottom:20px; right:20px; width:32px; height:32px; background:var(--accent-soft); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:.85rem; transition:all .2s; }
+    .ac-card:hover .ac-arrow { background:var(--accent); color:#fff; transform:translateX(3px); }
+    .tools-section { background:#fff; border-radius:var(--card-radius); padding:28px 32px; margin-top:40px; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+    footer { background:#fff; }
+
+    /* Note : les AC officiels de Sécuriser (UE 4) apparaissent en S3-S4 dans le PN BUT R&T.
+       En S1-S2, la sensibilisation à la sécurité passe par la SAÉ11 et les ressources R101/R102.
+       Les AC ci-dessous reprennent les intitulés du référentiel national niveau 1. */
+  </style>
 </head>
-
 <body>
-
-<header class="py-3 border-bottom">
+<header class="page-header">
   <div class="container d-flex justify-content-between align-items-center">
-    <a href="../index.html#portfolio" class="text-decoration-none fw-bold">
-      <i class="bi bi-arrow-left"></i> Retour au portfolio
-    </a>
-    <span class="fw-semibold">Compétence : Sécuriser</span>
+    <a href="../index.html#portfolio" class="back-link"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
+    <span class="breadcrumb-label">Portfolio › <strong style="color:#495057">Sécuriser</strong></span>
   </div>
 </header>
 
-<main class="container my-5">
+<section class="competence-hero">
+  <div class="container position-relative">
+    <span class="ue-badge">UE RT — Sécuriser</span>
+    <h1>Administrer un système d'information sécurisé</h1>
+    <p class="lead">Mettre en œuvre des solutions de sécurité pour protéger les données, les services et les équipements d'un système d'information.</p>
+    <i class="bi bi-shield-lock competence-icon"></i>
+  </div>
+</section>
 
-  <h1 class="mb-3">Administrer un système d’information sécurisé</h1>
+<main class="container pb-5">
+  <div class="composantes-section" data-aos="fade-up">
+    <h5><i class="bi bi-list-check me-1"></i> Composantes essentielles</h5>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Appliquer les bonnes pratiques de sécurité</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Protéger les données et les services</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Respecter les réglementations en vigueur</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Sensibiliser aux risques numériques</span>
+  </div>
 
-  <p class="lead">
-       La compétence <strong>Sécuriser</strong> consiste à protéger les systèmes informatiques et les réseaux
-    contre les menaces et les vulnérabilités. Elle vise à garantir la confidentialité,
-    l’intégrité et la disponibilité des données et des services, tout en appliquant
-    les bonnes pratiques de cybersécurité
-  </p>
-  <hr class="my-4">
-  <h2>Compétences a développées</h2>
-  <ul>
-    <li>Identifier les risques et vulnérabilités d’un système d’information</li>
-    <li>Sécuriser les systèmes d’exploitation </li>
-    <li>Mettre en œuvre des outils avancés de sécurisation d’une infrastructure du réseau</li>
-    <li>Connaître les différents types d’attaque</li>
-    <li>Comprendre les enjeux de la sécurité informatique dans un réseau</li>
-  </ul>
-  <hr class="my-4">
-  <h2>Ressources utiles</h2>
-      <a class="btn btn-outline-primary mt-3"
-   href="https://moodle.univ-artois.fr/"
-   target="_blank" rel="noopener">
-  📚 Accéder aux ressources Moodle
+  <div class="ac-section-title" data-aos="fade-up">
+    <h2>Apprentissages Critiques</h2>
+    <p>Cliquez sur un AC pour voir les travaux et explications associés.</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+      <a href="securiser/ac-hyg.html" class="ac-card">
+        <span class="ac-code">SAÉ11</span>
+        <h3>Sensibilisation à l'hygiène informatique</h3>
+        <p>Identifier les bonnes pratiques de sécurité numérique et les risques liés à une mauvaise hygiène informatique.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
       </a>
-    <a href="../index.html#portfolio" class="btn btn-secondary mt-3 d-block">
-  ⬅ Retour au portfolio
-    </a>
-  </a>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+      <a href="securiser/ac-cybersec.html" class="ac-card">
+        <span class="ac-code">ANSSI</span>
+        <h3>Principes de cybersécurité</h3>
+        <p>Comprendre les fondamentaux de la cybersécurité : attaques courantes, défenses, et certifications MOOC ANSSI.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+      <a href="securiser/ac-firewall.html" class="ac-card">
+        <span class="ac-code">Pratique</span>
+        <h3>Sécurisation d'un système d'information</h3>
+        <p>Appliquer des mesures de sécurité sur un SI : pare-feu, gestion des droits, politiques d'accès.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
 
+  <div class="mt-4 d-flex gap-3 flex-wrap" data-aos="fade-up">
+    <a class="btn btn-outline-danger" href="https://moodle.univ-artois.fr/" target="_blank" rel="noopener"><i class="bi bi-book me-2"></i>Ressources Moodle</a>
+    <a class="btn btn-outline-secondary" href="../index.html#portfolio"><i class="bi bi-arrow-left me-2"></i>Retour au portfolio</a>
+  </div>
 </main>
 
-<footer class="py-4 border-top">
-  <div class="container text-center">
-    <a href="../legal.html">Mentions légales</a> • <a href="../credits.html">Crédits</a>
-  </div>
-</footer>
-
+<footer class="py-4 border-top"><div class="container text-center text-muted" style="font-size:.85rem"><a href="../legal.html" class="text-muted me-3">Mentions légales</a><a href="../credits.html" class="text-muted">Crédits</a></div></footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/vendor/aos/aos.js"></script>
+<script>AOS.init({duration:600,once:true});</script>
 </body>
 </html>

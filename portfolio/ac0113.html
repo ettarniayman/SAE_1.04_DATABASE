@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AC113 - Réseau Local | Ayman Ettarni</title>
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../../assets/vendor/aos/aos.css" rel="stylesheet">
+  <style>
+    :root { --accent: #00d4ff; --bg: #0a0e1a; --surface: #111827; }
+    body { background: var(--bg); color: #e2e8f0; font-family: 'DM Sans', sans-serif; }
+    .breadcrumb-nav { background: rgba(255,255,255,0.03); padding: 15px 0; border-bottom: 1px solid rgba(0,212,255,0.1); }
+    .content-section { background: var(--surface); border-radius: 12px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 25px; }
+    .badge-tech { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-family: 'Space Mono', monospace; }
+    .proof-img { border-radius: 8px; border: 1px solid #2d3748; transition: transform 0.3s; }
+    .proof-img:hover { transform: scale(1.02); }
+    .step-box { border-left: 3px solid var(--accent); padding-left: 20px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<nav class="breadcrumb-nav">
+  <div class="container">
+    <a href="../administrer.html" class="text-decoration-none" style="color: var(--accent);">
+      <i class="bi bi-chevron-left"></i> Retour à la compétence Administrer
+    </a>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <div class="row" data-aos="fade-up">
+    <div class="col-12 mb-4">
+      <span class="badge-tech">APPRENTISSAGE CRITIQUE 113</span>
+      <h1 class="display-5 fw-bold mt-2">Configurer les fonctions de base du réseau local</h1>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8" data-aos="fade-right">
+      <section class="content-section">
+        <h4 class="mb-4 text-white"><i class="bi bi-info-circle me-2"></i>Explication de l'apprentissage</h4>
+        <p>
+          Cet apprentissage valide ma capacité à mettre en service les équipements actifs d'un réseau local (LAN). 
+          Il s'agit de maîtriser l'architecture physique et logique pour assurer une connectivité fiable et sécurisée.
+        </p>
+        <p>J'ai appris à :</p>
+        <ul>
+          <li><strong>Segmenter le réseau :</strong> Création de VLANs (Virtual LANs) pour isoler les services (ex: Administration, Étudiants, IoT).</li>
+          <li><strong>Gérer l'adressage :</strong> Mise en place de plans d'adressage IPv4 et IPv6 cohérents avec des masques de sous-réseau optimisés.</li>
+          <li><strong>Interconnecter :</strong> Configuration du routage inter-VLAN (Router-on-a-Stick) sur des équipements Cisco.</li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h4 class="mb-4 text-white"><i class="bi bi-cpu me-2"></i>Mise en pratique (Exemple concret)</h4>
+        <div class="step-box">
+          <h5>SAÉ 12 - S'initier aux réseaux informatiques</h5>
+          <p class="text-muted">
+            Dans le cadre de cette SAÉ, j'ai dû déployer une infrastructure réseau complète pour une petite entreprise. 
+            J'ai utilisé <strong>Cisco Packet Tracer</strong> pour simuler la topologie avant le déploiement réel.
+          </p>
+        </div>
+        <p><strong>Actions réalisées :</strong></p>
+        <ol>
+          <li>Configuration des noms d'hôtes et sécurisation des accès (mots de passe enable, vty).</li>
+          <li>Création de la base de données VLAN sur le switch central.</li>
+          <li>Configuration des interfaces du routeur en sous-interfaces pour router le trafic entre les VLANs.</li>
+          <li>Tests de connectivité de bout en bout (Ping, Traceroute).</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="col-lg-4" data-aos="fade-left">
+      <div class="content-section shadow-sm">
+        <h4 class="mb-4 text-white">Preuves techniques</h4>
+        
+        <div class="mb-4">
+          <p class="small text-muted">Topologie réseau réalisée (Packet Tracer) :</p>
+          <img src="../../assets/img/portfolio/tp7-topology.jpg" class="img-fluid proof-img" alt="Topologie Réseau">
+        </div>
+
+        <div class="mb-4">
+          <p class="small text-muted">Extrait de configuration CLI :</p>
+          <div class="bg-dark p-3 rounded font-monospace" style="font-size: 0.75rem; color: #a8f0c8;">
+            Switch(config)# vlan 10<br>
+            Switch(config-vlan)# name Admin<br>
+            Switch(config)# interface fa0/1<br>
+            Switch(config-if)# switchport mode access
+          </div>
+        </div>
+
+        <a href="../../docs/TP7_AYMAN-ETTARNI.pdf" target="_blank" class="btn btn-outline-info w-100">
+          <i class="bi bi-file-earmark-pdf me-2"></i> Voir le rapport complet (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../../assets/vendor/aos/aos.js"></script>
+<script>AOS.init({duration: 800, once: true});</script>
+</body>
+</html>

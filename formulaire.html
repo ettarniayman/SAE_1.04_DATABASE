@@ -1,0 +1,119 @@
+{% extends "bas.html" %}
+{% block title %}Valider une compétence{% endblock %}
+
+{% block content %}
+<section class="formulaire-section">
+    <h1>✏️ Valider une compétence</h1>
+    <p class="subtitle">Sélectionne une compétence et son niveau d'acquisition.</p>
+
+    <div class="form-card">
+        <form method="POST" action="{{ url_for('formulaire') }}">
+
+            <!-- Sélection du semestre -->
+            <div class="form-group">
+                <label for="semestre_select">Semestre</label>
+                <select id="semestre_select" onchange="filtrerBlocs()" class="form-control">
+                    <option value="">— Choisir un semestre —</option>
+                    {% for sem in semestres %}
+                    <option value="{{ sem.id }}">{{ sem.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Sélection du bloc -->
+            <div class="form-group">
+                <label for="bloc_select">Bloc de compétences</label>
+                <select id="bloc_select" onchange="filtrerCompetences()" class="form-control" disabled>
+                    <option value="">— Choisir un bloc —</option>
+                </select>
+            </div>
+
+            <!-- Sélection de la compétence -->
+            <div class="form-group">
+                <label for="competence_id">Compétence (Apprentissage Critique)</label>
+                <select name="competence_id" id="competence_id" class="form-control" required disabled>
+                    <option value="">— Choisir une compétence —</option>
+                </select>
+            </div>
+
+            <!-- Sélection du niveau -->
+            <div class="form-group">
+                <label for="niveau">Niveau d'acquisition</label>
+                <select name="niveau" id="niveau" class="form-control" required>
+                    <option value="">— Choisir un niveau —</option>
+                    {% for n in niveaux %}
+                    <option value="{{ n }}">{{ n | capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">✅ Valider</button>
+        </form>
+    </div>
+</section>
+
+<!-- Données JS pour les selects en cascade -->
+<script>
+const data = {
+    {% for sem in semestres %}
+    "{{ sem.id }}": {
+        "nom": "{{ sem.nom }}",
+        "blocs": {
+            {% for bloc in sem.blocs %}
+            "{{ bloc.id }}": {
+                "nom": "{{ bloc.nom }}",
+                "competences": [
+                    {% for ac in bloc.competences %}
+                    {"id": "{{ ac.id }}", "code": "{{ ac.code }}", "nom": {{ ac.nom | tojson }}, "niveau": "{{ ac.niveau }}"},
+                    {% endfor %}
+                ]
+            },
+            {% endfor %}
+        }
+    },
+    {% endfor %}
+};
+
+function filtrerBlocs() {
+    const semId = document.getElementById("semestre_select").value;
+    const blocSelect = document.getElementById("bloc_select");
+    const compSelect = document.getElementById("competence_id");
+
+    blocSelect.innerHTML = '<option value="">— Choisir un bloc —</option>';
+    compSelect.innerHTML = '<option value="">— Choisir une compétence —</option>';
+    blocSelect.disabled = true;
+    compSelect.disabled = true;
+
+    if (!semId || !data[semId]) return;
+
+    const blocs = data[semId].blocs;
+    for (const [id, bloc] of Object.entries(blocs)) {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = bloc.nom;
+        blocSelect.appendChild(opt);
+    }
+    blocSelect.disabled = false;
+}
+
+function filtrerCompetences() {
+    const semId  = document.getElementById("semestre_select").value;
+    const blocId = document.getElementById("bloc_select").value;
+    const compSelect = document.getElementById("competence_id");
+
+    compSelect.innerHTML = '<option value="">— Choisir une compétence —</option>';
+    compSelect.disabled = true;
+
+    if (!blocId || !data[semId]?.blocs[blocId]) return;
+
+    const competences = data[semId].blocs[blocId].competences;
+    competences.forEach(ac => {
+        const opt = document.createElement("option");
+        opt.value = ac.id;
+        opt.textContent = `${ac.code} — ${ac.nom} (actuellement : ${ac.niveau})`;
+        compSelect.appendChild(opt);
+    });
+    compSelect.disabled = false;
+}
+</script>
+{% endblock %}

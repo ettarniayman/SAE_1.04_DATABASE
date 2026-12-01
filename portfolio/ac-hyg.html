@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAÉ11 – Sensibilisation à l'hygiène informatique et à la cybersécurité | Ayman Ettarni</title>
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../../assets/css/main.css" rel="stylesheet">
+  <style>
+    :root { --accent: #dc3545; --accent-soft: #dc35451a; }
+    body { background: #f8f9fa; }
+    .page-header { background:#fff; border-bottom:1px solid #e9ecef; padding:14px 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .back-link { font-weight:600; color:#495057; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:color .2s; }
+    .back-link:hover { color:var(--accent); }
+    .breadcrumb-label { font-size:.82rem; color:#adb5bd; font-weight:500; }
+    .ac-hero { background:linear-gradient(135deg,#0d1b2a,#1a2f4a); color:#fff; padding:50px 0 40px; position:relative; overflow:hidden; }
+    .ac-hero::after { content:''; position:absolute; width:400px; height:400px; background:radial-gradient(circle,#dc354533 0%,transparent 70%); bottom:-150px; right:-80px; border-radius:50%; }
+    .ac-nav-badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .badge-ue { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); padding:4px 14px; border-radius:50px; font-size:.75rem; font-weight:700; letter-spacing:.05em; color:#a8c5f8; }
+    .badge-ac { background:#dc3545; padding:4px 14px; border-radius:50px; font-size:.75rem; font-weight:700; letter-spacing:.05em; color:#fff; }
+    .ac-hero h1 { font-size:clamp(1.4rem,3.5vw,2.2rem); font-weight:700; margin-bottom:10px; }
+    .ac-hero p.lead { color:rgba(255,255,255,.75); max-width:600px; font-size:.95rem; }
+    .content-card { background:#fff; border-radius:14px; padding:32px; box-shadow:0 2px 14px rgba(0,0,0,.05); margin-bottom:24px; }
+    .content-card .card-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:14px; display:flex; align-items:center; gap:6px; }
+    .content-card h2 { font-size:1.2rem; font-weight:700; color:#212529; margin-bottom:14px; }
+    .content-card p, .content-card li { color:#495057; line-height:1.75; font-size:.93rem; }
+    .situation-block { background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 10px 10px 0; padding:18px 22px; margin-bottom:16px; }
+    .situation-block .sit-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:6px; }
+    .situation-block h4 { font-size:.95rem; font-weight:600; color:#212529; margin-bottom:4px; }
+    .situation-block p { font-size:.86rem; color:#495057; margin:0; }
+    .travail-card { border:1.5px solid #e9ecef; border-radius:12px; padding:22px; transition:all .2s; }
+    .travail-card:hover { border-color:var(--accent); box-shadow:0 4px 16px #dc35451a; }
+    .travail-card .ressource-label { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#adb5bd; margin-bottom:8px; }
+    .travail-card h4 { font-size:1rem; font-weight:600; color:#212529; margin-bottom:6px; }
+    .travail-card p { font-size:.85rem; color:#6c757d; margin-bottom:14px; }
+    .reflexion-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:576px){ .reflexion-grid { grid-template-columns:1fr; } }
+    .reflexion-item { background:#f8f9fa; border-radius:10px; padding:18px; }
+    .reflexion-item .ri-icon { font-size:1.3rem; margin-bottom:8px; }
+    .reflexion-item h5 { font-size:.88rem; font-weight:700; color:#212529; margin-bottom:6px; }
+    .reflexion-item p { font-size:.83rem; color:#6c757d; margin:0; }
+    .bottom-nav { display:flex; gap:12px; flex-wrap:wrap; margin-top:36px; padding-bottom:20px; }
+    footer { background:#fff; }
+  </style>
+</head>
+<body>
+<header class="page-header">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a href="../securiser.html" class="back-link"><i class="bi bi-arrow-left"></i> Retour à Sécuriser</a>
+    <span class="breadcrumb-label">Sécuriser › <strong style="color:#495057">SAÉ11</strong></span>
+  </div>
+</header>
+
+<section class="ac-hero">
+  <div class="container">
+    <div class="ac-nav-badges">
+      <span class="badge-ue">UE RT – Sécuriser</span>
+      <span class="badge-ac">SAÉ11</span>
+    </div>
+    <h1>Sensibilisation à l'hygiène informatique et à la cybersécurité</h1>
+    <p class="lead">Identifier les risques liés à une mauvaise hygiène numérique et appliquer les bonnes pratiques : mots de passe sécurisés, mises à jour, sauvegardes, vigilance phishing.</p>
+  </div>
+</section>
+
+<main class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-info-circle"></i> Définition de l'AC</div>
+        <h2>Qu'est-ce que cet apprentissage critique ?</h2>
+        <p>Identifier les risques liés à une mauvaise hygiène numérique et appliquer les bonnes pratiques : mots de passe sécurisés, mises à jour, sauvegardes, vigilance phishing.</p>
+      </div>
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-mortarboard"></i> Situations d'apprentissage</div>
+        <h2>Travaux réalisés en formation</h2>
+        <div class="situation-block"><div class="sit-label">SAÉ11 — S1</div><h4>Sensibilisation à l'hygiène informatique</h4><p>Étude des bonnes pratiques de sécurité numérique, analyse de cas de cyberattaques et rédaction d'une charte informatique.</p></div><div class="situation-block"><div class="sit-label">MOOC ANSSI</div><h4>Certification SecNumacadémie</h4><p>Obtention du certificat MOOC ANSSI portant sur les fondamentaux de la cybersécurité.</p></div>
+      </div>
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-folder2-open"></i> Travaux &amp; preuves</div>
+        <h2>Exemples de productions</h2>
+        <div class="row g-3"><div class="col-sm-6"><div class="travail-card"><div class="ressource-label">SAÉ11</div><h4><i class="bi bi-file-earmark text-secondary me-2"></i>Rapport hygiène informatique</h4><p>Analyse des risques et bonnes pratiques appliquées à un poste informatique.</p><span class="badge bg-light text-muted border">Document à venir</span></div></div><div class="col-sm-6"><div class="travail-card"><div class="ressource-label">ANSSI</div><h4><i class="bi bi-file-earmark text-secondary me-2"></i>Certificat MOOC ANSSI</h4><p>Certificat obtenu en 2025 validant les connaissances en cybersécurité.</p><span class="badge bg-light text-muted border">Document à venir</span></div></div></div>
+      </div>
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-lightbulb"></i> Réflexion personnelle</div>
+        <h2>Ce que j'ai appris</h2>
+        <div class="reflexion-grid"><div class="reflexion-item"><div class="ri-icon">✅</div><h5>Points maîtrisés</h5><p>Connaissance des menaces courantes (phishing, malware, ransomware) et des bonnes pratiques de base.</p></div><div class="reflexion-item"><div class="ri-icon">📈</div><h5>Points à améliorer</h5><p>Mise en pratique des mesures de sécurité dans des environnements professionnels réels.</p></div><div class="reflexion-item"><div class="ri-icon">💡</div><h5>Difficultés rencontrées</h5><p>Sensibiliser des utilisateurs non techniques aux enjeux de la cybersécurité.</p></div><div class="reflexion-item"><div class="ri-icon">🎯</div><h5>Objectifs futurs</h5><p>Préparer la certification SecNumacadémie avancée et approfondir la sécurité des réseaux.</p></div></div>
+      </div>
+
+    </div>
+    <div class="col-lg-4">
+
+      <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-label"><i class="bi bi-info-square"></i> Informations</div>
+        <ul class="list-unstyled mb-0" style="font-size:.88rem">
+          <li class="mb-3"><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Code</span><strong>SAÉ11</strong></li>
+          <li class="mb-3"><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">UE</span><strong>UE RT – Sécuriser</strong></li>
+          <li class="mb-3"><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Semestres</span><strong>S1 &amp; S2</strong></li>
+          <li><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Niveau de maîtrise</span>
+            <div class="progress mt-1" style="height:8px;border-radius:4px"><div class="progress-bar" style="width:70%;background:#dc3545"></div></div>
+            <span style="font-size:.75rem;color:#6c757d">En progression</span></li>
+        </ul>
+      </div>
+
+      <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="card-label"><i class="bi bi-grid-3x2-gap"></i> Autres AC</div>
+        <div class="d-flex flex-column gap-2">
+  <a href="ac-hyg.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#dc3545">SAÉ11</span> Hygiène informatique</a>
+  <a href="ac-cybersec.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#dc3545">ANSSI</span> Cybersécurité</a>
+  <a href="ac-firewall.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#dc3545">Pratique</span> Sécurisation SI</a>
+</div>
+      </div>
+
+      <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-label"><i class="bi bi-tools"></i> Outils utilisés</div>
+        <div class="d-flex gap-2 flex-wrap"><span class="badge rounded-pill bg-light text-dark border" style="font-size:.78rem;padding:6px 12px"><i class="bi bi-shield-check me-1" style="color:#dc3545"></i> ANSSI</span><span class="badge rounded-pill bg-light text-dark border" style="font-size:.78rem;padding:6px 12px"><i class="bi bi-lock me-1" style="color:#dc3545"></i> Sécurité</span><span class="badge rounded-pill bg-light text-dark border" style="font-size:.78rem;padding:6px 12px"><i class="bi bi-person-check me-1" style="color:#dc3545"></i> Sensibilisation</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    
+    <a href="ac-cybersec.html" class="btn btn-primary">Cybersécurité → <i class="bi bi-arrow-right ms-2"></i></a>
+    <a href="../securiser.html" class="btn btn-outline-secondary"><i class="bi bi-grid me-2"></i>Tous les AC</a>
+  </div>
+</main>
+
+<footer class="py-4 border-top bg-white mt-3">
+  <div class="container text-center text-muted" style="font-size:.85rem">
+    <a href="../../legal.html" class="text-muted me-3">Mentions légales</a>
+    <a href="../../credits.html" class="text-muted">Crédits</a>
+  </div>
+</footer>
+<script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/aos/aos.js"></script>
+<script>AOS.init({duration:600,once:true});</script>
+</body>
+</html>

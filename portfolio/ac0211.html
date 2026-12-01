@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AC0211 – Mesurer et analyser les signaux | Ayman Ettarni</title>
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../../assets/css/main.css" rel="stylesheet">
+  <style>
+    :root { --accent: #198754; --accent-soft: #1987541a; }
+    body { background: #f8f9fa; }
+    .page-header { background:#fff; border-bottom:1px solid #e9ecef; padding:14px 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .back-link { font-weight:600; color:#495057; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:color .2s; }
+    .back-link:hover { color:var(--accent); }
+    .breadcrumb-label { font-size:.82rem; color:#adb5bd; font-weight:500; }
+    .ac-hero { background:linear-gradient(135deg,#0d1b2a,#1a2f4a); color:#fff; padding:50px 0 40px; position:relative; overflow:hidden; }
+    .ac-hero::after { content:''; position:absolute; width:400px; height:400px; background:radial-gradient(circle,#19875433 0%,transparent 70%); bottom:-150px; right:-80px; border-radius:50%; }
+    .ac-nav-badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .badge-ue { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); padding:4px 14px; border-radius:50px; font-size:.75rem; font-weight:700; letter-spacing:.05em; color:#a8c5f8; }
+    .badge-ac { background:#198754; padding:4px 14px; border-radius:50px; font-size:.75rem; font-weight:700; letter-spacing:.05em; color:#fff; }
+    .ac-hero h1 { font-size:clamp(1.4rem,3.5vw,2.2rem); font-weight:700; margin-bottom:10px; }
+    .ac-hero p.lead { color:rgba(255,255,255,.75); max-width:600px; font-size:.95rem; }
+    .content-card { background:#fff; border-radius:14px; padding:32px; box-shadow:0 2px 14px rgba(0,0,0,.05); margin-bottom:24px; }
+    .content-card .card-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:14px; display:flex; align-items:center; gap:6px; }
+    .content-card h2 { font-size:1.2rem; font-weight:700; color:#212529; margin-bottom:14px; }
+    .content-card p, .content-card li { color:#495057; line-height:1.75; font-size:.93rem; }
+    .situation-block { background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 10px 10px 0; padding:18px 22px; margin-bottom:16px; }
+    .situation-block .sit-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:6px; }
+    .situation-block h4 { font-size:.95rem; font-weight:600; color:#212529; margin-bottom:4px; }
+    .situation-block p { font-size:.86rem; color:#495057; margin:0; }
+    .travail-card { border:1.5px solid #e9ecef; border-radius:12px; padding:22px; transition:all .2s; }
+    .travail-card:hover { border-color:var(--accent); box-shadow:0 4px 16px #1987541a; }
+    .travail-card .ressource-label { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#adb5bd; margin-bottom:8px; }
+    .travail-card h4 { font-size:1rem; font-weight:600; color:#212529; margin-bottom:6px; }
+    .travail-card p { font-size:.85rem; color:#6c757d; margin-bottom:14px; }
+    .reflexion-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:576px){ .reflexion-grid { grid-template-columns:1fr; } }
+    .reflexion-item { background:#f8f9fa; border-radius:10px; padding:18px; }
+    .reflexion-item .ri-icon { font-size:1.3rem; margin-bottom:8px; }
+    .reflexion-item h5 { font-size:.88rem; font-weight:700; color:#212529; margin-bottom:6px; }
+    .reflexion-item p { font-size:.83rem; color:#6c757d; margin:0; }
+    .bottom-nav { display:flex; gap:12px; flex-wrap:wrap; margin-top:36px; padding-bottom:20px; }
+    footer { background:#fff; }
+  </style>
+</head>
+<body>
+<header class="page-header">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a href="../connecter.html" class="back-link"><i class="bi bi-arrow-left"></i> Retour à Connecter</a>
+    <span class="breadcrumb-label">Connecter › <strong style="color:#495057">AC0211</strong></span>
+  </div>
+</header>
+
+<section class="ac-hero">
+  <div class="container">
+    <div class="ac-nav-badges">
+      <span class="badge-ue">UE RT 1.2 – Connecter</span>
+      <span class="badge-ac">AC0211</span>
+    </div>
+    <h1>Mesurer et analyser les signaux</h1>
+    <p class="lead">Utiliser des appareils de mesure (oscilloscope, multimètre, analyseur de spectre) pour caractériser des signaux électriques dans les équipements de réseaux et télécommunications.</p>
+  </div>
+</section>
+
+<main class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-info-circle"></i> Définition de l'AC</div>
+        <h2>Qu'est-ce que cet apprentissage critique ?</h2>
+        <p>Utiliser des appareils de mesure (oscilloscope, multimètre, analyseur de spectre) pour caractériser des signaux électriques dans les équipements de réseaux et télécommunications.</p>
+      </div>
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-mortarboard"></i> Situations d'apprentissage</div>
+        <h2>Travaux réalisés en formation</h2>
+        <div class="situation-block"><div class="sit-label">R104 — Électronique analogique</div><h4>Mesures de signaux électriques</h4><p>TP de mesure de tensions, courants et fréquences sur des montages électroniques simples.</p></div><div class="situation-block"><div class="sit-label">SAÉ13 — Dispositif de transmission</div><h4>Caractérisation de signaux de transmission</h4><p>Mesures et analyses de signaux dans un dispositif de transmission réel.</p></div>
+      </div>
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-folder2-open"></i> Travaux &amp; preuves</div>
+        <h2>Exemples de productions</h2>
+        <div class="row g-3"><div class="col-sm-6"><div class="travail-card"><div class="ressource-label">R104</div><h4><i class="bi bi-file-earmark text-secondary me-2"></i>TP Mesures</h4><p>Mesures oscilloscope et multimètre sur circuits électroniques.</p><span class="badge bg-light text-muted border">Document à venir</span></div></div><div class="col-sm-6"><div class="travail-card"><div class="ressource-label">SAÉ13</div><h4><i class="bi bi-file-earmark text-secondary me-2"></i>Rapport de mesures</h4><p>Caractérisation d'un système de transmission par mesures instrumentales.</p><span class="badge bg-light text-muted border">Document à venir</span></div></div></div>
+      </div>
+
+      <div class="content-card" data-aos="fade-up">
+        <div class="card-label"><i class="bi bi-lightbulb"></i> Réflexion personnelle</div>
+        <h2>Ce que j'ai appris</h2>
+        <div class="reflexion-grid"><div class="reflexion-item"><div class="ri-icon">✅</div><h5>Points maîtrisés</h5><p>Utilisation du multimètre et lecture des mesures de tension, courant et résistance.</p></div><div class="reflexion-item"><div class="ri-icon">📈</div><h5>Points à améliorer</h5><p>Maîtrise de l'oscilloscope pour l'analyse de signaux périodiques et la mesure de fréquence.</p></div><div class="reflexion-item"><div class="ri-icon">💡</div><h5>Difficultés rencontrées</h5><p>L'interprétation des résultats de mesure et la prise en compte des incertitudes.</p></div><div class="reflexion-item"><div class="ri-icon">🎯</div><h5>Objectifs futurs</h5><p>Utiliser un analyseur de spectre pour caractériser des signaux RF en télécommunications.</p></div></div>
+      </div>
+
+    </div>
+    <div class="col-lg-4">
+
+      <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-label"><i class="bi bi-info-square"></i> Informations</div>
+        <ul class="list-unstyled mb-0" style="font-size:.88rem">
+          <li class="mb-3"><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Code</span><strong>AC0211</strong></li>
+          <li class="mb-3"><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">UE</span><strong>UE RT 1.2 – Connecter</strong></li>
+          <li class="mb-3"><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Semestres</span><strong>S1 &amp; S2</strong></li>
+          <li><span class="text-muted d-block" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Niveau de maîtrise</span>
+            <div class="progress mt-1" style="height:8px;border-radius:4px"><div class="progress-bar" style="width:70%;background:#198754"></div></div>
+            <span style="font-size:.75rem;color:#6c757d">En progression</span></li>
+        </ul>
+      </div>
+
+      <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="card-label"><i class="bi bi-grid-3x2-gap"></i> Autres AC</div>
+        <div class="d-flex flex-column gap-2">
+  <a href="ac0211.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#198754">AC0211</span> Mesurer les signaux</a>
+  <a href="ac0212.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#198754">AC0212</span> Systèmes de transmission</a>
+  <a href="ac0213.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#198754">AC0213</span> Supports de transmission</a>
+  <a href="ac0214.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#198754">AC0214</span> Systèmes ToIP</a>
+  <a href="ac0215.html" class="btn btn-outline-secondary btn-sm text-start"><span class="badge me-2" style="font-size:.65rem;background:#198754">AC0215</span> Communication client</a>
+</div>
+      </div>
+
+      <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-label"><i class="bi bi-tools"></i> Outils utilisés</div>
+        <div class="d-flex gap-2 flex-wrap"><span class="badge rounded-pill bg-light text-dark border" style="font-size:.78rem;padding:6px 12px"><i class="bi bi-graph-up me-1" style="color:#198754"></i> Oscilloscope</span><span class="badge rounded-pill bg-light text-dark border" style="font-size:.78rem;padding:6px 12px"><i class="bi bi-lightning me-1" style="color:#198754"></i> Multimètre</span><span class="badge rounded-pill bg-light text-dark border" style="font-size:.78rem;padding:6px 12px"><i class="bi bi-broadcast me-1" style="color:#198754"></i> Signaux</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    
+    <a href="ac0212.html" class="btn btn-primary">AC0212 suivant <i class="bi bi-arrow-right ms-2"></i></a>
+    <a href="../connecter.html" class="btn btn-outline-secondary"><i class="bi bi-grid me-2"></i>Tous les AC</a>
+  </div>
+</main>
+
+<footer class="py-4 border-top bg-white mt-3">
+  <div class="container text-center text-muted" style="font-size:.85rem">
+    <a href="../../legal.html" class="text-muted me-3">Mentions légales</a>
+    <a href="../../credits.html" class="text-muted">Crédits</a>
+  </div>
+</footer>
+<script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/aos/aos.js"></script>
+<script>AOS.init({duration:600,once:true});</script>
+</body>
+</html>

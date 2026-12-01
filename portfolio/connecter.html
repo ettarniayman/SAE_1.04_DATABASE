@@ -4,147 +4,134 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Connecter – Portfolio Ayman Ettarni</title>
-
-  <!-- Bootstrap + ton CSS -->
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="../assets/css/main.css" rel="stylesheet">
+  <style>
+    :root { --accent: #198754; --accent-soft: rgba(25,135,84,0.08); --card-radius: 14px; }
+    body { background: #f8f9fa; }
+    .page-header { background:#fff; border-bottom:1px solid #e9ecef; padding:14px 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .back-link { font-weight:600; color:#495057; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:color .2s; }
+    .back-link:hover { color:var(--accent); }
+    .breadcrumb-label { font-size:.82rem; color:#adb5bd; font-weight:500; }
+    .competence-hero { background:linear-gradient(135deg,#0d2318 0%,#1a4a30 60%,#19875422 100%); color:#fff; padding:60px 0 50px; position:relative; overflow:hidden; }
+    .competence-hero::before { content:''; position:absolute; width:500px; height:500px; background:radial-gradient(circle,rgba(25,135,84,.18) 0%,transparent 70%); top:-150px; right:-100px; border-radius:50%; }
+    .ue-badge { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:4px 14px; border-radius:50px; font-size:.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px; color:#a8f0c8; }
+    .competence-hero h1 { font-size:clamp(1.7rem,4vw,2.6rem); font-weight:700; margin-bottom:10px; }
+    .competence-hero p.lead { color:rgba(255,255,255,.75); max-width:650px; font-size:1rem; }
+    .competence-icon { font-size:4rem; opacity:.15; position:absolute; right:40px; bottom:20px; }
+    .composantes-section { background:#fff; border-radius:var(--card-radius); padding:28px 32px; margin:36px 0 0; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+    .composantes-section h5 { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#adb5bd; font-weight:700; margin-bottom:14px; }
+    .composante-tag { display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); color:var(--accent); border-radius:6px; padding:5px 12px; font-size:.82rem; font-weight:500; margin:4px 4px 4px 0; }
+    .ac-section-title { margin:48px 0 20px; }
+    .ac-section-title h2 { font-size:1.4rem; font-weight:700; color:#212529; }
+    .ac-section-title p { color:#6c757d; font-size:.92rem; }
+    .ac-card { background:#fff; border-radius:var(--card-radius); padding:28px; border:1.5px solid #e9ecef; transition:all .25s ease; cursor:pointer; text-decoration:none; color:inherit; display:block; height:100%; position:relative; overflow:hidden; }
+    .ac-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent); transform:scaleY(0); transform-origin:bottom; transition:transform .25s ease; border-radius:4px 0 0 4px; }
+    .ac-card:hover { border-color:var(--accent); box-shadow:0 8px 28px rgba(25,135,84,.12); transform:translateY(-3px); color:inherit; }
+    .ac-card:hover::before { transform:scaleY(1); }
+    .ac-code { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); background:var(--accent-soft); padding:3px 10px; border-radius:4px; display:inline-block; margin-bottom:14px; }
+    .ac-card h3 { font-size:1rem; font-weight:600; color:#212529; line-height:1.45; margin-bottom:12px; }
+    .ac-card p { font-size:.86rem; color:#6c757d; line-height:1.6; margin-bottom:0; }
+    .ac-card .ac-arrow { position:absolute; bottom:20px; right:20px; width:32px; height:32px; background:var(--accent-soft); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:.85rem; transition:all .2s; }
+    .ac-card:hover .ac-arrow { background:var(--accent); color:#fff; transform:translateX(3px); }
+    .tools-section { background:#fff; border-radius:var(--card-radius); padding:28px 32px; margin-top:40px; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+    .tool-logo { width:52px; height:52px; object-fit:contain; border-radius:10px; border:1px solid #e9ecef; padding:6px; background:#f8f9fa; }
+    footer { background:#fff; }
+  </style>
 </head>
-
 <body>
-
-<header class="py-3 border-bottom">
+<header class="page-header">
   <div class="container d-flex justify-content-between align-items-center">
-    <a href="../index.html#portfolio" class="text-decoration-none fw-bold">
-      <i class="bi bi-arrow-left"></i> Retour au portfolio
-    </a>
-    <span class="fw-semibold">Compétence : CONNECTER</span>
+    <a href="../index.html#portfolio" class="back-link"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
+    <span class="breadcrumb-label">Portfolio › <strong style="color:#495057">Connecter</strong></span>
   </div>
 </header>
 
-<main class="container my-5">
+<section class="competence-hero">
+  <div class="container position-relative">
+    <span class="ue-badge">UE RT 1.2 — Semestre 1 &amp; 2</span>
+    <h1>Connecter les entreprises et les usagers</h1>
+    <p class="lead">Concevoir et déployer des infrastructures de transmission permettant la communication entre les équipements, les sites et les utilisateurs.</p>
+    <i class="bi bi-router competence-icon"></i>
+  </div>
+</section>
 
-  <h1 class="mb-3">Connecter les entreprises et les usagers</h1>
+<main class="container pb-5">
+  <div class="composantes-section" data-aos="fade-up">
+    <h5><i class="bi bi-list-check me-1"></i> Composantes essentielles</h5>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Communiquer avec le client, parfois en anglais</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Faire preuve d'une démarche scientifique</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Choisir les solutions et technologies adaptées</span>
+    <span class="composante-tag"><i class="bi bi-check2"></i> Proposer des solutions respectueuses de l'environnement</span>
+  </div>
 
-  <p class="lead">
-       La compétence <strong>Connecter</strong> consiste à mettre en place et utiliser des solutions de communication pour permettre l’échange d’informations entre des équipements et des utilisateurs. Elle repose sur la compréhension des supports de transmission et des bases des télécommunications.
-  </p>
-
-  <hr class="my-4">
-  <h2 class="mb-3">Activités couvertes par la compétence</h2>
-
-  <ul>
-    <li>Identifier et choisir des supports de transmission adaptés</li>
-    <li>Interpréter des mesures liées à la propagation et à l’atténuation</li>
-    <li>Comparer et justifier des solutions techniques de connexion</li>
-    <li>Mesurer et analyser les signaux</li>
-  </ul>
-
-  <hr class="my-4">
-  <h2 class="mb-3">Exemple de travaux réalisés (R105 - SAE13)</h2>
+  <div class="ac-section-title" data-aos="fade-up">
+    <h2>Apprentissages Critiques</h2>
+    <p>Cliquez sur un AC pour voir les travaux et explications associés.</p>
+  </div>
 
   <div class="row g-4">
-
-    <!-- TP1 -->
-    <div class="col-md-6">
-      <div class="card h-100">
-        <div class="card-body">
-          <h3 class="h5">R1.05 — TP1 : Supports de transmission (câbles RJ45)</h3>
-          <p>
-            Reconnaissance des câbles RJ45 (droit / croisé) et mesures sur paires torsadées
-            (ex : paramètres électriques). Objectif : comprendre le rôle du câblage dans un réseau local.
-          </p>
-          <p class="mb-2"><strong>Outils :</strong> matériel RJ45 + mesures</p>
-          <a class="btn btn-primary btn-sm"
-             href="../docs/Seance_TP1_R105_aymanettarni.pdf" target="_blank" rel="noopener">
-            Ouvrir le PDF
-          </a>
-        </div>
-      </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+      <a href="portfolio/connecter/ac0211.html" class="ac-card">
+        <span class="ac-code">AC0211</span>
+        <h3>Mesurer et analyser les signaux</h3>
+        <p>Utiliser des appareils de mesure pour caractériser des signaux électriques et optiques dans les réseaux.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
     </div>
-
-    <!-- TP2 -->
-    <div class="col-md-6">
-      <div class="card h-100">
-        <div class="card-body">
-          <h3 class="h5">R1.05 — TP2 : Propagation, atténuation et réflectométrie</h3>
-          <p>
-            Mesure du délai de propagation et analyse de la réflexion (court-circuit / circuit ouvert),
-            ainsi que l’atténuation selon la fréquence. Objectif : analyser la qualité d’un support de transmission.
-          </p>
-          <p class="mb-2"><strong>Outils :</strong> générateur / analyse de signal</p>
-          <a class="btn btn-primary btn-sm"
-             href="../docs/SeanceTP2_AymanEttarni.pdf" target="_blank" rel="noopener">
-            Ouvrir le PDF
-          </a>
-        </div>
-      </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+      <a href="connecter/ac0212.html" class="ac-card">
+        <span class="ac-code">AC0212</span>
+        <h3>Caractériser des systèmes de transmissions élémentaires</h3>
+        <p>Découvrir la modélisation mathématique du fonctionnement des systèmes de transmission.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
     </div>
-
-    <!-- SAE13 -->
-    <div class="col-12">
-      <div class="card h-100">
-        <div class="card-body">
-          <h3 class="h5">SAÉ13 — Découvrir un dispositif de transmission (bilan)</h3>
-          <p>
-            Synthèse des résultats et recommandations “client” : comparaison entre un câble de 5 m et 20 m
-            sur la propagation et la performance. Objectif : argumenter une solution technique.
-          </p>
-          <p class="mb-2">
-            <strong>Conclusion :</strong> privilégier une longueur plus courte pour améliorer performances et délais.
-          </p>
-
-          <a class="btn btn-primary btn-sm"
-             href="../docs/6ème_séance(2h)_bilandelaSAE_AYMAN_ETTARNINASSIM_EL_BOUZIANI.pdf"
-             target="_blank" rel="noopener">
-             Ouvrir le PDF
-          </a>
-        </div>
-      </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+      <a href="connecter/ac0213.html" class="ac-card">
+        <span class="ac-code">AC0213</span>
+        <h3>Déployer des supports de transmission</h3>
+        <p>Installer et configurer des supports filaires et sans fil pour relier les équipements réseau.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
     </div>
-
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+      <a href="connecter/ac0214.html" class="ac-card">
+        <span class="ac-code">AC0214</span>
+        <h3>Connecter les systèmes de ToIP</h3>
+        <p>Mettre en place et configurer des solutions de téléphonie sur IP pour les entreprises.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+      <a href="connecter/ac0215.html" class="ac-card">
+        <span class="ac-code">AC0215</span>
+        <h3>Communiquer avec un client ou un collaborateur</h3>
+        <p>Rédiger des documents techniques, présenter des solutions et échanger avec différents interlocuteurs.</p>
+        <div class="ac-arrow"><i class="bi bi-arrow-right"></i></div>
+      </a>
+    </div>
   </div>
 
-  <hr class="my-4">
-
-  <h2>Compétences développées</h2>
-  <ul>
-    <li>Comprendre les supports de transmission d’un réseau local</li>
-    <li>Mesurer et interpréter la propagation, l’atténuation et la réflexion</li>
-    <li>Justifier un choix technique (ex : longueur de câble) selon des résultats</li>
-  </ul>
-    <!-- Logos des outils -->
-  <hr class="my-4">
-  <h2>Outils utilisés</h2>
-  <div class="d-flex flex-wrap gap-4 mt-3">
-    <img src="../assets/img/logo/Matlab.jpeg" alt="Matlab" width="60">
-    <img src="../assets/img/logo/Scilab.jpeg" alt="Scilab" width="60">
-    <img src="../assets/img/logo/Ltspice.jpeg" alt="Ltspice" width="60">
-
+  <div class="tools-section" data-aos="fade-up">
+    <h5 class="fw-bold mb-3"><i class="bi bi-tools me-2" style="color:var(--accent)"></i>Outils utilisés</h5>
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <div class="text-center"><img src="../assets/img/logo/wireshark.jpeg" alt="Wireshark" class="tool-logo d-block mb-1"><span style="font-size:.72rem;color:#6c757d">Wireshark</span></div>
+      <div class="text-center"><img src="../assets/img/logo/packet tracer.jpeg" alt="Packet Tracer" class="tool-logo d-block mb-1"><span style="font-size:.72rem;color:#6c757d">Packet Tracer</span></div>
+    </div>
   </div>
 
-  <!-- 🔗 SECTION AJOUTÉE : LIEN MOODLE -->
-  <hr class="my-4">
-  <h2>Ressources utiles</h2>
-  <a class="btn btn-outline-primary mt-3"
-     href="https://moodle.univ-artois.fr/"
-     target="_blank" rel="noopener">
-    📚 Accéder aux ressources Moodle
-  </a>
-
-  <a href="../index.html#portfolio" class="btn btn-secondary mt-3 d-block">
-    ⬅ Retour au portfolio
-  </a>
-
+  <div class="mt-4 d-flex gap-3 flex-wrap" data-aos="fade-up">
+    <a class="btn btn-outline-success" href="https://moodle.univ-artois.fr/" target="_blank" rel="noopener"><i class="bi bi-book me-2"></i>Ressources Moodle</a>
+    <a class="btn btn-outline-secondary" href="../index.html#portfolio"><i class="bi bi-arrow-left me-2"></i>Retour au portfolio</a>
+  </div>
 </main>
 
-<footer class="py-4 border-top">
-  <div class="container text-center">
-    <a href="../legal.html">Mentions légales</a> • <a href="../credits.html">Crédits</a>
-  </div>
-</footer>
-
+<footer class="py-4 border-top"><div class="container text-center text-muted" style="font-size:.85rem"><a href="../legal.html" class="text-muted me-3">Mentions légales</a><a href="../credits.html" class="text-muted">Crédits</a></div></footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/vendor/aos/aos.js"></script>
+<script>AOS.init({duration:600,once:true});</script>
 </body>
 </html>
-
- 

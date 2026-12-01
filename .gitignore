@@ -1,0 +1,7 @@
+docs/PASSPORT*
+docs/Visa*
+ettarniayman.github.io/
+.vscode/
+.env
+__pycache__/
+*.db
